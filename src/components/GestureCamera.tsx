@@ -8,7 +8,7 @@ import { createHandGestures, poseLabels } from '../gestures/handGestures'
 import type { HandEvent, HandPose } from '../gestures/handGestures'
 import type { CameraStatus } from '../types'
 
-const modelUrl = 'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task'
+const modelUrl = `${import.meta.env.BASE_URL}models/gesture_recognizer.task`
 
 const statusText: Record<CameraStatus, string> = {
   initializing: '手势摄像头初始化中',
@@ -102,7 +102,7 @@ export function GestureCamera({
     async function start() {
       try {
         if (!navigator.mediaDevices?.getUserMedia) {
-          throw new Error('Camera access requires HTTPS or localhost. Mouse and touch controls are available.')
+          throw new Error('摄像头手势识别需要 HTTPS 或 localhost 环境，您仍可用鼠标/触屏交互。')
         }
         const camera = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
@@ -121,7 +121,7 @@ export function GestureCamera({
           import('@mediapipe/tasks-vision'),
           fetch(modelUrl, { signal: abort.signal }),
         ])
-        if (!response.ok) throw new Error('The hand tracking model could not load. Check your connection and retry.')
+        if (!response.ok) throw new Error('手势识别模型加载失败，请检查网络或刷新重试。')
         const modelAssetBuffer = new Uint8Array(await response.arrayBuffer())
         const simd = await FilesetResolver.isSimdSupported()
         if (abort.signal.aborted) return

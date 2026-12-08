@@ -9,12 +9,18 @@ npm install
 npm run dev
 ```
 
-打开 Vite 输出的本地地址，默认是 `http://localhost:5173`。摄像头需要浏览器授权，并通过 `localhost` 或 HTTPS 访问。右上角的按钮可开关镜像预览，摄像头出错时可重试。MediaPipe 在浏览器内处理画面，首次启用需要下载手势模型。
+打开 Vite 输出的本地地址，默认是 `http://localhost:5173`。摄像头需要浏览器授权，并通过 `localhost` 或 HTTPS 访问。右上角的按钮可开关镜像预览，摄像头出错时可重试。MediaPipe 在浏览器内处理画面，手势模型随网站发布。
 
 ```bash
 npm run build
 npm run preview
 ```
+
+## 发布网站
+
+在 GitHub 仓库的 **Settings → Pages** 中，将 **Build and deployment → Source** 设为 **GitHub Actions**。将包含 `.github/workflows/deploy.yml` 的版本推送到远端 `main` 后，Actions 会构建并部署网站。部署成功后，在 Pages 设置或 Actions 运行记录中复制访问地址。
+
+如果中国大陆的访客需要更稳定的访问，可用 `npm run build` 生成根路径版本，将 `dist` 的内容上传到国内的静态网站托管并通过 HTTPS 域名访问。图片、字体、视频和手势模型会随构建产物发布。
 
 ## 操作
 
@@ -41,8 +47,8 @@ npm run preview
   description: 'Our Christmas video.',
   type: 'video',
   src: asset('media/reference-demo.mp4'),
-  poster: asset('gallery/by-candlelight.webp'),
+  poster: asset('gallery/first-snow.webp'),
 }
 ```
 
-默认包含三张生成的冬日示例照片，以及一段以蜡烛封面制作的八秒演示视频。原有 `public/photos/` 中的图片也可用 `asset('photos/1.jpg')` 等路径接入。
+默认相册使用 `public/gallery/` 下的四张示例图片。
